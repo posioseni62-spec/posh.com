@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - Pamposh.com</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background-color: #fff;
+            padding: 10px 20px;
+            text-align: center;
+            border-bottom: 2px solid #e67e22;
+        }
+        header h1 {
+            color: #e67e22;
+            margin: 0;
+        }
+        .payment-section, .order-summary-section {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .payment-section h2, .order-summary-section h2 {
+            text-align: center;
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        .payment-details {
+            list-style: none;
+            padding: 0;
+            font-size: 1.1em;
+        }
+        .payment-details li {
+            background-color: #ecf0f1;
+            margin-bottom: 10px;
+            padding: 15px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .payment-details li strong {
+            color: #2c3e50;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        .cart-total {
+            text-align: right;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #e67e22;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #ddd;
+        }
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            text-decoration: none;
+            text-align: center;
+            flex-grow: 1;
+        }
+        .btn-confirm {
+            background-color: #27ae60;
+            color: white;
+        }
+        .btn-confirm:hover {
+            background-color: #229954;
+        }
+        .btn-back {
+            background-color: #bdc3c7;
+            color: #333;
+        }
+        .btn-back:hover {
+            background-color: #95a5a6;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Complete Your Payment</h1>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Order Summary Section -->
+        <section class="order-summary-section">
+            <h2>Order Summary</h2>
+            <div id="payment-order-summary">
+                <!-- Order items will be displayed here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Payment Details Section -->
+        <section class="payment-section">
+            <h2>Payment Information</h2>
+            <p style="text-align: center; font-size: 1.1em;">Please make a transfer to the account details below to complete your order.</p>
+            <ul class="payment-details">
+                <li>
+                    <span>Account Name:</span>
+                    <strong>Pamposhrs place international</strong>
+                </li>
+                <li>
+                    <span>Bank:</span>
+                    <strong>FCMB</strong>
+                </li>
+                <li>
+                    <span>Account Number:</span>
+                    <strong>1027140109</strong>
+                </li>
+                <li>
+                    <span>Phone (for confirmation):</span>
+                    <strong>07063379394 (MTN Nigeria)</strong>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <a href="checkout.html" class="btn btn-back">&larr; Back to Cart</a>
+            <button id="confirm-payment-btn" class="btn btn-confirm">I Have Made the Payment</button>
+        </div>
+
+    </main>
+
+    <script>
+        // Function to display the order summary on the payment page
+        function displayOrderSummary() {
+            let cart = JSON.parse(localStorage.getItem('pamposhCart')) || [];
+            const summaryContainer = document.getElementById('payment-order-summary');
+            summaryContainer.innerHTML = ''; // Clear previous content
+
+            if (cart.length === 0) {
+                summaryContainer.innerHTML = '<p>Your cart is empty.</p>';
+                return;
+            }
+
+            let totalPrice = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                totalPrice += itemTotal;
+
+                const itemElement = document.createElement('div');
+                itemElement.classList.add('cart-item');
+                itemElement.innerHTML = `
+                    <span>${item.name} (x${item.quantity})</span>
+                    <span>₦${itemTotal}</span>
+                `;
+                summaryContainer.appendChild(itemElement);
+            });
+
+            // Display the total price
+            const totalElement = document.createElement('div');
+            totalElement.classList.add('cart-total');
+            totalElement.textContent = `Total: ₦${totalPrice}`;
+            summaryContainer.appendChild(totalElement);
+        }
+
+        // Event listener for the "I Have Made the Payment" button
+        document.getElementById('confirm-payment-btn').addEventListener('click', () => {
+            alert('Thank you! Your order has been received. We will confirm your payment and process your order shortly.');
+            
+            // Clear the cart from local storage
+            localStorage.removeItem('pamposhCart');
+            
+            // Redirect back to the main menu after a short delay
+            setTimeout(() => {
+                // --- THIS IS THE LINE I CHANGED ---
+                // It now redirects to 'pro.html' instead of 'posh.com.html'
+                window.location.href = 'pro.html';
+            }, 2000); // 2-second delay
+        });
+
+        // When the page loads, display the order summary
+        document.addEventListener('DOMContentLoaded', displayOrderSummary);
+    </script>
+
+</body>
+</html>
